@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerick Coroña | Social Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #080808;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: var(--bg-image, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: .5;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(0,0,0,.85),
+        rgba(15,12,5,.75)
+    );
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: 45px 22px;
+    text-align: center;
+}
+
+.profile {
+    margin-bottom: 25px;
+}
+
+.profile-pic {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #d4af37;
+    box-shadow: 0 0 25px rgba(212,175,55,.35);
+    background: #222;
+}
+
+.initials {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 4px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-size: 38px;
+    font-weight: bold;
+    color: #d4af37;
+    background: #171717;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: #e5c45c;
+}
+
+.bio {
+    color: #ccc;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.socials {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.social-btn {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    color: #e5c45c;
+    text-decoration: none;
+    font-weight: bold;
+    background: rgba(0,0,0,.65);
+    transition: .3s;
+}
+
+.social-btn:hover {
+    background: #d4af37;
+    color: black;
+    transform: translateY(-3px);
+}
+
+.edit-btn, .action-btn {
+    padding: 11px 18px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: transparent;
+    color: #e5c45c;
+    cursor: pointer;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.edit-btn:hover, .action-btn:hover {
+    background: #d4af37;
+    color: black;
+}
+
+.editor {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid #a98b2d;
+    border-radius: 15px;
+    background: rgba(0,0,0,.88);
+    text-align: left;
+}
+
+.editor h2 {
+    color: #e5c45c;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.editor label {
+    display: block;
+    color: #e5c45c;
+    margin: 14px 0 7px;
+    font-size: 13px;
+}
+
+.editor input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #555;
+    background: #171717;
+    color: white;
+}
+
+.editor input[type="file"] {
+    font-size: 12px;
+}
+
+.editor-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.editor-buttons button {
+    flex: 1;
+}
+
+footer {
+    margin-top: 45px;
+    font-size: 12px;
+    color: #888;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="profile">
+        <div id="profileDisplay">
+            <div class="initials">JC</div>
+        </div>
+
+        <h1 id="displayName">JERICK COROÑA</h1>
+        <p class="bio" id="displayBio">A student and athlete.</p>
+    </div>
+
+    <div class="socials" id="socialLinks"></div>
+
+    <button class="edit-btn" onclick="toggleEditor()">
+        ⚙ EDIT MY PROFILE
+    </button>
+
+    <div class="editor" id="editor">
+
+        <h2>EDIT PROFILE</h2>
+
+        <label>Profile Name</label>
+        <input id="nameInput" type="text">
+
+        <label>Bio</label>
+        <input id="bioInput" type="text">
+
+        <label>Facebook Link</label>
+        <input id="facebookInput" type="url" placeholder="https://facebook.com/username">
+
+        <label>Instagram Link</label>
+        <input id="instagramInput" type="url" placeholder="https://instagram.com/username">
+
+        <label>TikTok Link</label>
+        <input id="tiktokInput" type="url" placeholder="https://tiktok.com/@username">
+
+        <label>Profile Picture</label>
+        <input id="profileUpload" type="file" accept="image/*">
+
+        <label>Background Picture</label>
+        <input id="backgroundUpload" type="file" accept="image/*">
+
+        <div class="editor-buttons">
+            <button class="action-btn" onclick="saveProfile()">SAVE CHANGES</button>
+            <button class="action-btn" onclick="resetImages()">REMOVE PHOTOS</button>
+        </div>
+
+        <p style="font-size:11px;color:#999;margin-top:15px;text-align:center;">
+            Your uploaded photos and edits are saved in this browser.
+        </p>
+
+    </div>
+
+    <footer>
+        © 2026 JERICK COROÑA | ALL RIGHTS RESERVED
+    </footer>
+
+</div>
+
+<script>
+const defaults = {
+    name: "JERICK COROÑA",
+    bio: "A student and athlete.",
+    facebook: "https://facebook.com/YOUR_USERNAME",
+    instagram: "https://instagram.com/YOUR_USERNAME",
+    tiktok: "https://tiktok.com/@YOUR_USERNAME"
+};
+
+function getSaved(key, fallback) {
+    try {
+        return localStorage.getItem(key) || fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function getProfile() {
+    try {
+        return JSON.parse(localStorage.getItem("myProfile")) || defaults;
+    } catch {
+        return defaults;
+    }
+}
+
+function render() {
+    const profile = getProfile();
+
+    document.getElementById("displayName").textContent = profile.name;
+    document.getElementById("displayBio").textContent = profile.bio;
+
+    const profilePic = getSaved("profilePicture", "");
+
+    if (profilePic) {
+        document.getElementById("profileDisplay").innerHTML =
+            '<img class="profile-pic" src="' + profilePic + '" alt="Profile picture">';
+    } else {
+        document.getElementById("profileDisplay").innerHTML =
+            '<div class="initials">JC</div>';
+    }
+
+    const socials = [
+        { name: "Facebook", url: profile.facebook },
+        { name: "Instagram", url: profile.instagram },
+        { name: "TikTok", url: profile.tiktok }
+    ];
+
+    const socialContainer = document.getElementById("socialLinks");
+    socialContainer.innerHTML = "";
+
+    socials.forEach(social => {
+        if (
+            social.url &&
+            social.url !== "https://facebook.com/YOUR_USERNAME" &&
+            social.url !== "https://instagram.com/YOUR_USERNAME" &&
+            social.url !== "https://tiktok.com/@YOUR_USERNAME" &&
+            /^https?:\/\//i.test(social.url)
+        ) {
+            const link = document.createElement("a");
+            link.className = "social-btn";
+            link.textContent = "✦ " + social.name;
+            link.href = social.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            socialContainer.appendChild(link);
+        }
+    });
+
+    const background = getSaved("backgroundPicture", "");
+
+    document.body.style.setProperty(
+        "--bg-image",
+        background ? 'url("' + background + '")' : "none"
+    );
+}
+
+function toggleEditor() {
+    const editor = document.getElementById("editor");
+    const isOpen = editor.style.display === "block";
+
+    editor.style.display = isOpen ? "none" : "block";
+
+    if (!isOpen) {
+        const profile = getProfile();
+
+        document.getElementById("nameInput").value = profile.name;
+        document.getElementById("bioInput").value = profile.bio;
+        document.getElementById("facebookInput").value = profile.facebook;
+        document.getElementById("instagramInput").value = profile.instagram;
+        document.getElementById("tiktokInput").value = profile.tiktok;
+    }
+}
+
+function saveProfile() {
+    const profile = {
+        name: document.getElementById("nameInput").value.trim(),
+        bio: document.getElementById("bioInput").value.trim(),
+        facebook: document.getElementById("facebookInput").value.trim(),
+        instagram: document.getElementById("instagramInput").value.trim(),
+        tiktok: document.getElementById("tiktokInput").value.trim()
+    };
+
+    try {
+        localStorage.setItem("myProfile", JSON.stringify(profile));
+        render();
+        alert("Profile saved successfully!");
+    } catch {
+        alert("Unable to save. Please check your browser storage.");
+    }
+}
+
+function compressImage(file, callback) {
+    if (!file || !file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        const img = new Image();
+
+        img.onload = function() {
+            const maxSize = 1200;
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            callback(canvas.toDataURL("image/jpeg", 0.78));
+        };
+
+        img.onerror = function() {
+            alert("Unable to open this image.");
+        };
+
+        img.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+document.getElementById("profileUpload").addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    compressImage(file, function(image) {
+        try {
+            localStorage.setItem("profilePicture", image);
+            render();
+            alert("Profile picture updated!");
+        } catch {
+            alert("Image is too large to save. Try a smaller picture.");
+        }
+    });
+});
+
+document.getElementById("backgroundUpload").addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    compressImage(file, function(image) {
+        try {
+            localStorage.setItem("backgroundPicture", image);
+            render();
+            alert("Background picture updated!");
+        } catch {
+            alert("Image is too large to save. Try a smaller picture.");
+        }
+    });
+});
+
+function resetImages() {
+    if (confirm("Remove your profile and background pictures?")) {
+        localStorage.removeItem("profilePicture");
+        localStorage.removeItem("backgroundPicture");
+
+        document.getElementById("profileUpload").value = "";
+        document.getElementById("backgroundUpload").value = "";
+
+        render();
+        alert("Photos removed!");
+    }
+}
+
+render();
+</script>
+
+</body>
+</html>
